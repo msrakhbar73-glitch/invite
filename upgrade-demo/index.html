@@ -344,18 +344,14 @@ h2{color:#4a3524}
       </div>
       <button class="btn btn-gold" id="sendBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12.5l5 5L20 6.5"/></svg>
-        أكد الحضور على واتساب
+        أكد الحضور
       </button>
       <button class="btn btn-ghost" id="noBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
         مش هقدر أحضر
       </button>
-      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.6-5.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1.1 2.7.1.2 1.6 2.6 4 3.5 1.7.6 2.3.6 3 .5.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
-        كلم العروسين على واتساب
-      </a>
     </div>
-    <p class="hint">هيفتح واتساب برسالة جاهزة فيها اسمك وعدد الأفراد</p>
+    <p class="hint">هتظهر الرسالة الجاهزة هنا على الصفحة</p>
   </section>
 
   <footer class="foot">
@@ -378,7 +374,7 @@ const CONFIG = {
   venueAddress: "الوسطى، بني سويف",
   mapsQuery: "قاعة جراند فيستيفال بني سويف",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=%D8%AC%D8%B1%D8%A7%D9%86%D8%AF+%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84&query_place_id=ChIJ1QUGapQlWhQREJgaKOhb--o",
-  whatsapp: "201012345678",   // ⚠️ رقم تجريبي — بدّله برقم العروسين
+  whatsapp: "",   // ⚠️ رقم تجريبي — بدّله برقم العروسين
   customAudio: "",                        // اختياري: لو فيه أغنية خاصة، حط هنا لينك الملف أو data URI وهيشتغل بدل الزفة
   tz: "Africa/Cairo"
 };
@@ -450,12 +446,8 @@ $("icsBtn").addEventListener("click", () => {
 });
 
 /* واتساب — تأكيد الحضور + تواصل مباشر مع العروسين */
-const WA_NUM = (CONFIG.whatsapp || "").replace(/\D/g, "");
 let guests = 1;
-function waOpen(text){
-  if (WA_NUM.length < 10){ toast("ضيف رقم واتساب العروسين في إعدادات الصفحة"); return; }
-  window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(text), "_blank");
-}
+function waOpen(text){ showDemoMsg(text); }
 $("plusBtn").addEventListener("click", () => { guests = Math.min(10, guests + 1); $("guestCount").textContent = guests; });
 $("minusBtn").addEventListener("click", () => { guests = Math.max(1, guests - 1); $("guestCount").textContent = guests; });
 $("sendBtn").addEventListener("click", () => {
@@ -468,10 +460,6 @@ $("noBtn").addEventListener("click", () => {
   const n = ($("guestName").value || "").trim();
   waOpen((n ? "أنا " + n + "، " : "") + "مش هقدر أحضر فرح " + CONFIG.groom + " و " + CONFIG.bride + " — ألف مبروك وربنا يسعدكم.");
 });
-if (WA_NUM.length >= 10){
-  $("waBtn").href = "https://wa.me/" + WA_NUM + "?text="
-    + encodeURIComponent("السلام عليكم، بخصوص فرح " + CONFIG.groom + " و " + CONFIG.bride + " — ");
-}
 
 /* ألبوم الصور — سلايدر بالسحب + نقاط */
 (function album(){
@@ -554,6 +542,37 @@ if (location.hash){
   if (t) setTimeout(()=>t.scrollIntoView({block:"start"}), 120);
 }
 
+</script>
+
+<style>
+#demoBox{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;
+  background:rgba(26,9,16,.97);border:1px solid rgba(217,177,105,.55);border-radius:18px;padding:15px 16px 12px;
+  color:#f7ece1;text-align:right;direction:rtl;box-shadow:0 18px 50px -18px #000;
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .28s,transform .28s;
+  font-family:inherit;max-height:70vh;overflow:auto}
+#demoBox.on{opacity:1;transform:none;pointer-events:auto}
+#demoBox .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+#demoBox .dt{font-size:11.5px;letter-spacing:.08em;color:#d9b169}
+#demoBox .dx{background:none;border:0;color:#d9b169;font-size:22px;line-height:1;padding:0 2px;cursor:pointer}
+#demoBox .dm{font-size:14.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+#demoBox .dn{margin-top:10px;padding-top:9px;border-top:1px solid rgba(217,177,105,.22);
+  font-size:11px;line-height:1.7;color:rgba(247,236,225,.62)}
+</style>
+<div id="demoBox" role="dialog" aria-live="polite" aria-label="الرسالة الجاهزة">
+  <div class="dh"><span class="dt">الرسالة الجاهزة</span>
+    <button class="dx" id="demoClose" type="button" aria-label="إغلاق">×</button></div>
+  <div class="dm" id="demoText"></div>
+  <div class="dn">دي نسخة تجريبية — الرسالة دي هي اللي بتوصل للعريس</div>
+</div>
+<script>
+function showDemoMsg(text){
+  var b=document.getElementById("demoBox"), t=document.getElementById("demoText");
+  if(!b||!t) return;
+  t.textContent=text; b.classList.add("on"); b.scrollTop=0;
+}
+document.getElementById("demoClose").addEventListener("click", function(){
+  document.getElementById("demoBox").classList.remove("on");
+});
 </script>
 </body>
 </html>
