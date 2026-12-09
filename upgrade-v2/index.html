@@ -385,7 +385,8 @@ function gcalUrl(){
   });
   return "https://calendar.google.com/calendar/render?" + q.toString();
 }
-$("icsBtn").addEventListener("click", () => { window.open(gcalUrl(), "_blank", "noopener"); toast("بنفتح جوجل كاليندر…"); });
+$("icsBtn").href = gcalUrl();
+$("icsBtn").addEventListener("click", () => { toast("بنفتح جوجل كاليندر…"); });
 
 /* واتساب */
 const WA_NUM = (CONFIG.whatsapp || "").replace(/\D/g,"");
